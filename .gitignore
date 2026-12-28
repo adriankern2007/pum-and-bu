@@ -1,0 +1,15 @@
+# Everything here can be made or downloaded again, see "Starting from a fresh copy" in README.md.
+
+.DS_Store
+__pycache__/
+
+# the finished games: Game/build.sh app, and Windows/build.sh
+/Pum and Bu.app/
+/Windows/Pum and Bu/
+/Windows/*.zip
+/Game/.build/
+
+# the original scans (1.2 GB, one file is too large for GitHub): Workshop/tools/fetch.py downloads them
+/Workshop/scans/
+# what the workshop scripts keep between two steps
+/Workshop/work/

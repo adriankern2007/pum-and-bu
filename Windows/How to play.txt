@@ -1,0 +1,27 @@
+PUM AND BU, for Windows
+
+Start it with "Play Pum and Bu". If Windows shows a blue box saying that it protected your PC,
+click "More info" and then "Run anyway": it says that about every program it hasn't seen before.
+Then click into the picture and off you go. The very first start takes longer than the later ones.
+
+  W A S D      move               Shift    run
+  Space        jump, climb, glide Tab      swap Pum and Bu
+  R            sniff for food     E        eat, or play
+  Mouse        look               Wheel    nearer or farther
+  F            full screen        M        sound on or off
+  Esc          let go of the mouse   P     show how sharp and how fast it runs
+
+Climbing: go up to a tree or a steep rock and press Space, then W climbs up. At a thick branch
+your toy sits down by itself. Space jumps off; keep holding it to glide like a flying squirrel.
+On a branch E is for a little trick. Or just watch: they get up to things by themselves.
+Space also gets a toy up again that has toppled over.
+
+An Xbox controller works too: A jump, X eat or play, Y swap, left trigger sniff, right trigger run.
+
+What it needs: Windows 10 or 11 with an up-to-date Microsoft Edge, and a real graphics card.
+The game draws fewer or more pixels by itself until it runs smoothly. On a fast card the picture
+gets sharper during the first half minute. Press P to see how many of the pixels it draws, and which
+graphics card it uses. If that isn't your fast one: Windows Settings, System, Display, Graphics.
+
+Keep all the files in this folder together. Nothing gets installed; to remove the game, delete this
+folder, and the folder PumAndBu that you find by typing %LocalAppData% into the Explorer's address bar.

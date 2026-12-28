@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pum and Bu</title>
+<link rel="icon" href="icon.png">
+<!-- The game's window. The words on it are here; everything that moves is in the folder "source", beginning with app.js. -->
+<style>
+  html, body {
+    margin: 0;
+    height: 100%;
+    overflow: hidden;
+    background: #000;
+    color: #fff;
+    font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+    user-select: none;
+    cursor: default;
+  }
+  #picture {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .words {
+    position: fixed;
+    left: 0;
+    right: 0;
+    text-align: center;
+    text-shadow: 0 0 5px rgba(0, 0, 0, .75), 0 0 12px rgba(0, 0, 0, .4);
+    white-space: pre-line;
+    pointer-events: none;
+  }
+  .fades { opacity: 0; transition: opacity .3s; }
+  .fades.visible { opacity: 1; }
+  #help { bottom: 7%; font-size: 17px; font-weight: 500; line-height: 1.7; transition-duration: 1.2s; }
+  #help b { font-weight: 700; margin-left: 1.6em; }
+  #hint { white-space: pre; bottom: 20%; font-size: 20px; font-weight: 600; }
+  #pause { top: calc(50% - 20px); font-size: 26px; font-weight: 600; }
+  #message-place { top: 12%; }
+  #message { opacity: 0; font-weight: 600; font-size: 25px; }
+  #message.name { font-weight: 700; font-size: 34px; }
+  #loading {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    gap: 22px;
+    text-align: center;
+    background: #11150f;
+    transition: opacity .8s;
+  }
+  #loading.gone { opacity: 0; pointer-events: none; }
+  #loading h1 { margin: 0; font-size: 40px; font-weight: 700; }
+  #loading p { margin: 0; opacity: .7; font-size: 15px; }
+  #track { width: 320px; height: 6px; border-radius: 3px; background: rgba(255, 255, 255, .15); justify-self: center; }
+  #bar { width: 0; height: 100%; border-radius: 3px; background: #f08a92; transition: width .2s; }
+  #problem {
+    position: fixed;
+    inset: 0;
+    padding: 12% 15% 0;
+    background: #11150f;
+    font-size: 20px;
+    line-height: 1.5;
+    user-select: text;
+  }
+  #problem pre { margin-top: 2em; font-size: 12px; opacity: .55; white-space: pre-wrap; }
+  #speed { position: fixed; left: 12px; top: 10px; margin: 0; font: 12px/1.5 Consolas, monospace; text-shadow: 0 0 3px #000; }
+</style>
+</head>
+<body>
+  <canvas id="picture"></canvas>
+  <div id="help" class="words fades"><b>W A S D</b> move<b>Shift</b> run<b>Space</b> jump, climb, or get up<b>Space held in the air</b> glide
+<b>R</b> sniff for food<b>E</b> eat, or play<b>Tab</b> swap Pum and Bu<b>Mouse</b> look
+<b>F</b> full screen<b>M</b> sound on or off<b>Esc</b> let go of the mouse</div>
+  <div id="hint" class="words fades"></div>
+  <div id="pause" class="words fades">Click to play</div>
+  <div id="message-place" class="words"><div id="message"></div></div>
+  <pre id="speed"></pre>
+  <div id="loading">
+    <h1>Pum and Bu</h1>
+    <div id="track"><div id="bar"></div></div>
+    <p>The first start takes a little longer.</p>
+  </div>
+  <div id="problem" hidden>
+    <div id="problem-words"></div>
+    <pre id="problem-details"></pre>
+  </div>
+
+  <script src="source/kit.js"></script>
+  <script src="source/gpu.js"></script>
+  <script src="source/assets.js"></script>
+  <script src="source/solids.js"></script>
+  <script src="source/forest.js"></script>
+  <script src="source/engine.js"></script>
+  <script src="source/toysim.js"></script>
+  <script src="source/toyart.js"></script>
+  <script src="source/food.js"></script>
+  <script src="source/game.js"></script>
+  <script src="source/sound.js"></script>
+  <script src="source/app.js"></script>
+</body>
+</html>

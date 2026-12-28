@@ -1,0 +1,10 @@
+# the game's own file formats: not text, so git leaves them exactly as they are and doesn't try to compare them
+*.bin   binary
+*.tex   binary
+*.rgba  binary
+*.verts binary
+*.idx   binary
+*.icns  binary
+# build.sh gives this one Windows line ends by itself
+*.bat   text eol=lf
+*.sh    text eol=lf

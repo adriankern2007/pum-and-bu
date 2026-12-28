@@ -1,0 +1,34 @@
+newmtl Pum_body
+Ka 1 1 1
+Kd 1 1 1
+Ks 0.02 0.02 0.02
+Ns 10
+d 1
+illum 2
+map_Kd Pum-body.jpg
+
+newmtl Pum_ears
+Ka 1 1 1
+Kd 1 1 1
+Ks 0.02 0.02 0.02
+Ns 10
+d 1
+illum 2
+map_Kd Pum-ears.jpg
+
+newmtl Pum_fuzz
+Ka 1 1 1
+Kd 1 1 1
+Ks 0.02 0.02 0.02
+Ns 10
+d 1
+illum 2
+map_Kd Pum-fuzz.png
+
+newmtl Pum_labels
+Ka 1 1 1
+Kd 0.87 0.86 0.83
+Ks 0.02 0.02 0.02
+Ns 10
+d 1
+illum 2
