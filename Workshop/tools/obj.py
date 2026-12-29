@@ -175,7 +175,7 @@ def write_toy(source, name):
     brightness = 0.72 if is_pum else 0.75
     tint = vec(1, 1.08, 1.16) if is_pum else vec(1.02, 1, 0.99)
     face_colors = read_picture(source + '-faceC')
-    markings = read_picture('axolotl-map') if is_pum else None
+    markings = read_picture(source + '-map')
 
     # --- Body: six squares of a cube, three across and two down
 
@@ -208,10 +208,11 @@ def write_toy(source, name):
             * (0.87 + 0.10 * patches + 0.09 * mottled + 0.09 * nap)[..., None]
         )
         cavity = mix(0.74, 1.04, smooth(0, 0.72, cavity_here))
+        # The white tummy: red is how far its edge is, blue how far the nearest seam is
+        marks = sample(markings, u, v)
+        edge = (marks[..., 0] - 0.5) * 16 + (mottled - 0.5) * 0.5
+        stitch = (1 - marks[..., 2]) * 5
         if is_pum:
-            marks = sample(markings, u, v)
-            edge = (marks[..., 0] - 0.5) * 16 + (mottled - 0.5) * 0.5
-            stitch = (1 - marks[..., 2]) * 5
             color = mix(
                 color, vec(0.66, 0.675, 0.645) * (0.92 + 0.08 * patches + 0.08 * mottled)[..., None],
                 smooth(-0.4, 0.4, edge)[..., None]
@@ -225,6 +226,16 @@ def write_toy(source, name):
                 color, vec(0.33, 0.115, 0.045) * (0.7 + 0.6 * mottled)[..., None],
                 (smooth(0.15, 0.8, marks[..., 1]) * 0.85)[..., None]
             )
+        else:
+            # Bu's is older, so it has some grubby patches. (The game uses a cleaner white: its forest is dim.)
+            grubby = smooth(0.45, 0.8, noise(place * 24 + 3))
+            white = (
+                vec(0.85, 0.80, 0.715)
+                * ((0.87 + 0.09 * patches + 0.07 * mottled + 0.09 * nap) * (1 - 0.10 * grubby))[..., None]
+            )
+            color = mix(color, white, smooth(-0.4, 0.4, edge)[..., None])
+            color = mix(color, color * 1.06 + 0.008, ((1 - smooth(1, 3.2, stitch)) * 0.5)[..., None])
+            cavity = cavity * (1 - 0.36 * (1 - smooth(0.15, 1.2, stitch)))
         x, y = place @ face_right - face_middle[0], place @ face_up - face_middle[1]
         face_u, face_v = x / face_width + 0.5, 0.5 - y / face_height
         on_face = (

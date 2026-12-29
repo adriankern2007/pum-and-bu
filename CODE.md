@@ -75,6 +75,8 @@ They are joined in the order of their numbers.
 
 A toy is a bag of a few hundred points ("nodes"), joined into small tetrahedra ("tets") that behave like stuffing. You never see these. The visible skin (`mouse.verts`, `axolotl.verts`) hangs on them, every point on its eight closest nodes.
 
+Their colours are worked out in `40_toys.metal`. Each toy has a picture of its markings for that (`mouse-map.rgba`, `axolotl-map.rgba`): red is how far a point is from the edge of the white tummy, green the stains (Pum only), blue how far it is to the nearest seam.
+
 | File | What it does |
 | --- | --- |
 | `plush.js` | the soft body: squashing, bouncing, rolling, two toys leaning on each other |

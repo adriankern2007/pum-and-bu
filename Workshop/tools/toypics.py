@@ -1,4 +1,4 @@
-"""Unpacks the toys' own pictures (faces, folds, Pum's markings) for the game, and draws the fibres of their fur.
+"""Unpacks the toys' own pictures (faces, folds, markings) for the game, and draws the fibres of their fur.
 Every .rgba file is the width and the height, then the raw pixels.
 """
 

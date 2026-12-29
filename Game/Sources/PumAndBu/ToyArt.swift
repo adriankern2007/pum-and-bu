@@ -36,7 +36,7 @@ final class ToyArt {
     var around: MTLBuffer  // the bounced light round the toy
     var nodes: [MTLBuffer] = []  // how the stuffing has moved, for three frames in flight
     var skin: [MTLBuffer] = []  // where every corner of the skin is: now, and one frame ago
-    var textures: [MTLTexture] = []  // fibres, folds, face, relief of the face, and Pum's colour map
+    var textures: [MTLTexture] = []  // fibres, folds, face, relief of the face, and the markings (white tummy, seams)
     var ranges: [String: (Int, Int)] = [:]  // which triangles are the body, the ears, the yarn: first index, count
     var count = 0, nodeCount = 0
     var settings = ToySettings()
@@ -134,7 +134,7 @@ final class ToyArt {
       model.textures = [
         fibres, picture(name + "-nrm", false, false), picture(name + "-faceC", true, true),
         picture(name + "-faceH", false, true),
-        who == 1 ? picture("axolotl-map", false, false) : fibres,
+        picture(name + "-map", false, false),
       ]
       let face = toyInfo["face"] as! [String: Any]
 

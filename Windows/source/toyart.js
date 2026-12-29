@@ -79,15 +79,15 @@ class ToyArt {
     };
     const fibres = await picture('fibre', false, true);
     this.models = await Promise.all(['mouse', 'axolotl'].map(async (name, who) => {
-      const [vertices, indices, folds, face, relief, colors] = await Promise.all([
+      const [vertices, indices, folds, face, relief, markings] = await Promise.all([
         loadFile(folder + name + '.verts'),
         loadFile(folder + name + '.idx'),
         picture(name + '-nrm', false, false),
         picture(name + '-faceC', true, true),
         picture(name + '-faceH', false, true),
-        who === 1 ? picture('axolotl-map', false, false) : fibres,
+        picture(name + '-map', false, false),
       ]);
-      return this.makeModel(who, vertices, indices, [fibres, folds, face, relief, colors]);
+      return this.makeModel(who, vertices, indices, [fibres, folds, face, relief, markings]);
     }));
     graphics.queue.submit([commands.finish()]);
   }
@@ -108,7 +108,7 @@ class ToyArt {
     settings.state[0] = 1;
     return {
       settings,
-      textures, // fibres, folds, face, relief of the face, and Pum's colour map
+      textures, // fibres, folds, face, relief of the face, and the markings (white tummy, seams)
       count,
       ranges: info.ranges, // which triangles are the body, the ears, the yarn: first index, count
       nodeCount: info.n,

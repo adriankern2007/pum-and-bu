@@ -313,7 +313,7 @@ for (const [name, model] of [['mouse', MOUSE], ['axolotl', AXOLOTL]]) {
     kind: name, phys: model.phys, stuff: model.stuff || null, face: model.face, ranges, verts: points.length,
     n: model.phys.m.length,
   }));
-  // colour and height of the face, the surface of the fabric, and Pum's markings
+  // colour and height of the face, the surface of the fabric, and the markings (white tummy, seams)
   for (const picture of ['faceC', 'faceH', 'nrm', 'map']) {
     if (!model[picture]) continue;
     fs.writeFileSync(path.join(PICTURES, `${name}-${picture}.webp`), bytesOf(model[picture].split(',')[1]));

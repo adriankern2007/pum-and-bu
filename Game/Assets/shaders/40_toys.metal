@@ -355,16 +355,25 @@ fragment float4 toyFragment(ToyVertex in [[stage_in]], bool front [[front_facing
     cavity = 1 - .25 * in.extra.y * smooth(1., 4., in.extra.x) * (1 - smooth(4., 7., in.extra.x));
   } else {
     cavity = mix(.74, 1.04, smooth(0., .72, in.cavity));
+    // Both have a white tummy. The markings know how many millimetres it is to the tummy's edge (red, more than .5 on
+    // the tummy) and to the nearest seam (blue).
+    float3 marks = markings.sample(clampLinear, in.uv).rgb;
+    float edge = (marks.r - .5) * 16. + (mottled - .5) * .5;
+    float stitch = (1 - marks.b) * 5.;
     if (isPum) {
-      float3 marks = markings.sample(clampLinear, in.uv).rgb;
-      float edge = (marks.r - .5) * 16. + (mottled - .5) * .5;
-      float stitch = (1 - marks.b) * 5.;
       color = mix(color, float3(.66, .675, .645) * (.92 + .08 * patches + .08 * mottled), smooth(-.4, .4, edge));
       color = mix(color, color * 1.10 + .012, (1 - smooth(1., 3.2, stitch)) * .5);
       cavity *= 1 - .36 * (1 - smooth(.15, 1.2, stitch));
       color = mix(color, float3(.92, .39, .33), .45 * (1 - smooth(-.156, -.128, in.rest.x)));
       color = mix(color, float3(.33, .115, .045) * (.7 + .6 * mottled), smooth(.15, .8, marks.g) * .85);
       pile = 1 - .5 * smooth(.3, .9, marks.g);
+    } else {
+      // Bu's is older, so it has some grubby patches
+      float grubby = smooth(.45, .8, noise3(in.rest * 24. + 3.));
+      float3 white = float3(.95, .925, .86) * (.87 + .09 * patches + .07 * mottled + .09 * nap) * (1 - .10 * grubby);
+      color = mix(color, white, smooth(-.4, .4, edge));
+      color = mix(color, color * 1.06 + .008, (1 - smooth(1., 3.2, stitch)) * .5);
+      cavity *= 1 - .36 * (1 - smooth(.15, 1.2, stitch));
     }
 
     // the face is a picture on the front of the head. Millimetres from its middle:
